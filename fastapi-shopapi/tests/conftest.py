@@ -1,7 +1,8 @@
 
 from collections.abc import Generator
+from tkinter import _test
 
-import pytest
+import test
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
@@ -37,7 +38,7 @@ def override_get_db() -> Generator[Session, None, None]:
 app.dependency_overrides[get_db] = override_get_db
 
 
-@pytest.fixture(scope="function", autouse=True)
+@_test.fixture(scope="function", autouse=True)
 def reset_database() -> Generator[None, None, None]:
     import app.infrastructure.db.models
 
@@ -46,12 +47,12 @@ def reset_database() -> Generator[None, None, None]:
     Base.metadata.drop_all(bind=engine)
 
 
-@pytest.fixture()
+@_test.fixture()
 def client() -> TestClient:
     return TestClient(app)
 
 
-@pytest.fixture()
+@_test.fixture()
 def db_session() -> Generator[Session, None, None]:
     db = TestingSessionLocal()
     try:
